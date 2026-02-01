@@ -1,0 +1,12 @@
+package org.example.entities;
+
+public enum TypeCoupon {
+    REDUCTION_POURCENTAGE,
+    REDUCTION_MONTANT,
+    LIVRAISON_GRATUITE,
+    PREMIERE_COMMANDE,
+    FIDELITE,
+    SAISONNIER,
+    FLASH_SALE,
+    PARRAINAGE
+}
