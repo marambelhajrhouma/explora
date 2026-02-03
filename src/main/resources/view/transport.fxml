@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.esprit.transport.controller.TransportController">
+
+    <!-- TOP -->
+    <top>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+
+            <Label text="Gestion des Transports"
+                   style="-fx-font-size: 20px; -fx-font-weight: bold;"
+                   BorderPane.alignment="CENTER"/>
+
+            <!-- BARRE DE RECHERCHE ET FILTRE -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Rechercher :"/>
+                <TextField fx:id="searchField" promptText="Type, Origine, Destination, Compagnie..." HBox.hgrow="ALWAYS"/>
+                <Button text="Rechercher" onAction="#rechercherTransport" style="-fx-background-color: #4CAF50; -fx-text-fill: white;"/>
+                <Button text="Réinitialiser" onAction="#reinitialiserRecherche"/>
+            </HBox>
+
+            <!-- FILTRE PAR CATÉGORIE -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Filtrer par catégorie :"/>
+                <ComboBox fx:id="filtreCategorieComboBox" prefWidth="150" onAction="#filtrerParCategorie"/>
+            </HBox>
+
+            <!-- BARRE DE TRI -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Trier par :"/>
+                <ComboBox fx:id="triComboBox" promptText="Choisir un critère" prefWidth="200"/>
+                <Button text="Croissant ↑" onAction="#trierCroissant"/>
+                <Button text="Décroissant ↓" onAction="#trierDecroissant"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- CENTER -->
+    <center>
+        <TableView fx:id="transportTable">
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="40"/>
+                <TableColumn fx:id="colType" text="Type" prefWidth="80"/>
+                <TableColumn fx:id="colCategorie" text="Catégorie" prefWidth="100"/>
+                <TableColumn fx:id="colOrigine" text="Origine" prefWidth="110"/>
+                <TableColumn fx:id="colDestination" text="Destination" prefWidth="110"/>
+                <TableColumn fx:id="colDateDepart" text="Date Départ" prefWidth="100"/>
+                <TableColumn fx:id="colDateArrivee" text="Date Arrivée" prefWidth="100"/>
+                <TableColumn fx:id="colPrix" text="Prix" prefWidth="70"/>
+                <TableColumn fx:id="colPlaces" text="Places" prefWidth="60"/>
+                <TableColumn fx:id="colCompagnie" text="Compagnie" prefWidth="120"/>
+            </columns>
+        </TableView>
+    </center>
+
+    <!-- BOTTOM -->
+    <bottom>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+
+            <!-- FORMULAIRE D'AJOUT/MODIFICATION -->
+            <GridPane hgap="10" vgap="10">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="20"/>
+                    <ColumnConstraints percentWidth="30"/>
+                    <ColumnConstraints percentWidth="20"/>
+                    <ColumnConstraints percentWidth="30"/>
+                </columnConstraints>
+
+                <!-- Ligne 1 -->
+                <Label text="Type :" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="typeComboBox" promptText="Sélectionner..."
+                          GridPane.rowIndex="0" GridPane.columnIndex="1" prefWidth="200"/>
+
+                <Label text="Catégorie :" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                <ComboBox fx:id="categorieComboBox" promptText="PRE_VOYAGE / EN_COURS"
+                          GridPane.rowIndex="0" GridPane.columnIndex="3" prefWidth="200"/>
+
+                <!-- Ligne 2 -->
+                <Label text="Origine :" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="origineField" promptText="Ex: Tunis"
+                           GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Destination :" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                <TextField fx:id="destinationField" promptText="Ex: Paris"
+                           GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+                <!-- Ligne 3 -->
+                <Label text="Date Départ :" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <DatePicker fx:id="dateDepartPicker" GridPane.rowIndex="2" GridPane.columnIndex="1" prefWidth="200"/>
+
+                <Label text="Date Arrivée :" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+                <DatePicker fx:id="dateArriveePicker" GridPane.rowIndex="2" GridPane.columnIndex="3" prefWidth="200"/>
+
+                <!-- Ligne 4 -->
+                <Label text="Heure Départ :" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextField fx:id="heureDepartField" promptText="Ex: 14:30"
+                           GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                <Label text="Heure Arrivée :" GridPane.rowIndex="3" GridPane.columnIndex="2"/>
+                <TextField fx:id="heureArriveeField" promptText="Ex: 18:45"
+                           GridPane.rowIndex="3" GridPane.columnIndex="3"/>
+
+                <!-- Ligne 5 -->
+                <Label text="Prix (DT) :" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <TextField fx:id="prixField" promptText="Ex: 250.50"
+                           GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                <Label text="Places disponibles :" GridPane.rowIndex="4" GridPane.columnIndex="2"/>
+                <TextField fx:id="placesField" promptText="Ex: 150"
+                           GridPane.rowIndex="4" GridPane.columnIndex="3"/>
+
+                <!-- Ligne 6 -->
+                <Label text="Compagnie :" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                <TextField fx:id="compagnieField" promptText="Ex: Tunisair"
+                           GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                <Label text="Numéro Vol/Train :" GridPane.rowIndex="5" GridPane.columnIndex="2"/>
+                <TextField fx:id="numeroVolField" promptText="Ex: TU123 (optionnel)"
+                           GridPane.rowIndex="5" GridPane.columnIndex="3"/>
+            </GridPane>
+
+            <!-- BOUTONS D'ACTION -->
+            <HBox spacing="10" alignment="CENTER_RIGHT">
+                <Button text="➕ Ajouter" onAction="#ajouterTransport"
+                        style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                <Button text="✏️ Modifier" onAction="#modifierTransport"
+                        style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                <Button text="🗑️ Supprimer" onAction="#supprimerTransport"
+                        style="-fx-background-color: #f44336; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            </HBox>
+
+        </VBox>
+    </bottom>
+
+</BorderPane>

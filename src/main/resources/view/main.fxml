@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.esprit.transport.controller.MainController">
+
+    <!-- MENU EN HAUT -->
+    <top>
+        <MenuBar>
+            <Menu text="Menu">
+                <MenuItem text="Transports" onAction="#showTransports"/>
+                <MenuItem text="Billets" onAction="#showBillets"/>
+                <SeparatorMenuItem/>
+                <MenuItem text="Quitter" onAction="#exitApp"/>
+            </Menu>
+        </MenuBar>
+    </top>
+
+    <!-- ZONE CENTRALE -->
+    <center>
+        <!-- Ici on chargera les vues dynamiquement depuis le controller -->
+        <AnchorPane fx:id="contentPane"/>
+    </center>
+
+    <!-- BORDURE BAS (facultative, info ou boutons globaux) -->
+    <bottom>
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+            <Label text="Gestion Transport &amp; Billets"/>
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+        </HBox>
+    </bottom>
+
+</BorderPane>

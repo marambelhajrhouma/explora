@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.image.ImageView?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.esprit.transport.controller.BilletController"
+      spacing="10" style="-fx-background-color: #f5f5f5;">
+
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10"/>
+    </padding>
+
+    <!-- TITRE -->
+    <Label text="Gestion des Réservations (Billets)"
+           style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <!-- RECHERCHE -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Rechercher :"/>
+        <TextField fx:id="searchField" promptText="Transport ID, User ID, Voyage ID, Statut..."
+                   HBox.hgrow="ALWAYS"/>
+        <Button text="Rechercher" onAction="#rechercherBillet"
+                style="-fx-background-color: #4CAF50; -fx-text-fill: white;"/>
+        <Button text="Réinitialiser" onAction="#reinitialiserRecherche"/>
+    </HBox>
+
+    <!-- FILTRE -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Filtrer par statut :"/>
+        <ComboBox fx:id="filtreStatutComboBox" prefWidth="150" onAction="#filtrerParStatut"/>
+    </HBox>
+
+    <!-- TRI -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Trier par :"/>
+        <ComboBox fx:id="triComboBox" promptText="Choisir un critère" prefWidth="200"/>
+        <Button text="Croissant ↑" onAction="#trierCroissant"/>
+        <Button text="Décroissant ↓" onAction="#trierDecroissant"/>
+    </HBox>
+
+    <!-- LE PUTAIN DE TABLEAU QUI S'AFFICHE -->
+    <TableView fx:id="billetTable" VBox.vgrow="ALWAYS" prefHeight="300">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+            <TableColumn fx:id="colTransportId" text="Transport" prefWidth="90"/>
+            <TableColumn fx:id="colUserId" text="User" prefWidth="80"/>
+            <TableColumn fx:id="colVoyageId" text="Voyage" prefWidth="80"/>
+            <TableColumn fx:id="colNombrePlaces" text="Places" prefWidth="80"/>
+            <TableColumn fx:id="colPrixTotal" text="Prix Total" prefWidth="100"/>
+            <TableColumn fx:id="colDateReservation" text="Date Réservation" prefWidth="140"/>
+            <TableColumn fx:id="colStatut" text="Statut" prefWidth="120"/>
+        </columns>
+    </TableView>
+
+    <!-- INFO TRANSPORT -->
+    <VBox spacing="5" style="-fx-background-color: #e8f5e9; -fx-padding: 10; -fx-border-color: #4CAF50;">
+        <Label text="🚗 Information du Transport :" style="-fx-font-weight: bold;"/>
+        <Label fx:id="infoTransportLabel" text="Sélectionnez un transport..."/>
+    </VBox>
+
+    <!-- FORMULAIRE + QR CODE -->
+    <HBox spacing="20">
+        <!-- FORMULAIRE -->
+        <VBox spacing="10" HBox.hgrow="ALWAYS">
+            <GridPane hgap="10" vgap="10">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="30"/>
+                    <ColumnConstraints percentWidth="70"/>
+                </columnConstraints>
+
+                <Label text="Transport ID :" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="transportIdField" promptText="Ex: 1"
+                           GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="User ID :" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="userIdField" promptText="Ex: 5"
+                           GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Voyage ID :" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="voyageIdField" promptText="Ex: 10"
+                           GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="Nombre de places :" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextField fx:id="nombrePlacesField" promptText="Ex: 2"
+                           GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                <Label text="Prix total (DT) :" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <HBox spacing="5" GridPane.rowIndex="4" GridPane.columnIndex="1">
+                    <TextField fx:id="prixTotalField" promptText="Auto-calculé" HBox.hgrow="ALWAYS"/>
+                    <Button text="💰 Calculer" onAction="#calculerPrix"
+                            style="-fx-background-color: #FF9800; -fx-text-fill: white;"/>
+                </HBox>
+
+                <Label text="Date réservation :" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                <DatePicker fx:id="dateReservationPicker" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                <Label text="Statut :" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="statutComboBox" GridPane.rowIndex="6" GridPane.columnIndex="1" prefWidth="200"/>
+            </GridPane>
+
+            <HBox spacing="10" alignment="CENTER">
+                <Button text="➕ Réserver" onAction="#ajouterBillet"
+                        style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20;"/>
+                <Button text="📝 Modifier" onAction="#modifierBillet"
+                        style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20;"/>
+                <Button text="🔄 Changer Statut" onAction="#changerStatut"
+                        style="-fx-background-color: #9C27B0; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20;"/>
+                <Button text="❌ Annuler Réservation" onAction="#supprimerBillet"
+                        style="-fx-background-color: #f44336; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20;"/>
+            </HBox>
+        </VBox>
+
+        <!-- QR CODE -->
+        <VBox alignment="CENTER" spacing="5"
+              style="-fx-border-color: #2196F3; -fx-border-width: 2; -fx-padding: 15; -fx-background-color: white;">
+            <Label text="📱 QR Code" style="-fx-font-weight: bold;"/>
+            <ImageView fx:id="qrImageView" fitWidth="180" fitHeight="180" preserveRatio="true"/>
+            <Label text="Sélectionnez un billet" style="-fx-font-size: 11px;"/>
+        </VBox>
+    </HBox>
+
+</VBox>
